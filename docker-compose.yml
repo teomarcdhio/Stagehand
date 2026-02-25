@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  stagehand:
+    build:
+      context: ./stagehand
+      dockerfile: Dockerfile
+    container_name: stagehand-browser
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - BROWSERBASE_API_KEY=${BROWSERBASE_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CHROME_PATH=/ms-playwright/chromium-1155/chrome-linux/chrome
+    volumes:
+      - ./stagehand:/app
+      - /app/node_modules
+    command: npm start
+    restart: "no"
+
+  playwright:
+    build:
+      context: ./playwright
+      dockerfile: Dockerfile
+    container_name: playwright-runner
+    environment:
+      - CI=1
+    volumes:
+      - ./playwright:/app
+      - /app/node_modules
+    command: npx playwright test
+    restart: "no"

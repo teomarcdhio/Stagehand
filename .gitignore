@@ -1,0 +1,5 @@
+.env
+node_modules/
+playwright/node_modules/
+stagehand/node_modules/
+playwright/test-results/
