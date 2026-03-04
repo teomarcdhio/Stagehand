@@ -5,13 +5,18 @@
   "main": "index.ts",
   "scripts": {
     "start": "ts-node index.ts",
-    "weather": "ts-node weather.ts"
+    "weather": "ts-node weather.ts",
+    "venice": "ts-node venice_weather.ts",
+    "ign": "ts-node logitech_ign_news.ts",
+    "resident_evil": "ts-node resident_evil_ign_news.ts",
+    "japan_dev": "ts-node japan_dev.ts"
   },
   "dependencies": {
     "@browserbasehq/stagehand": "latest",
     "dotenv": "^16.4.5",
     "zod": "^3.22.4",
-    "playwright": "1.50.0"
+    "playwright": "1.50.0",
+    "tiktoken": "^1.0.16"
   },
   "devDependencies": {
     "ts-node": "^10.9.2",

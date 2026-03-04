@@ -1,0 +1,16 @@
+[project]
+name = "performancetest"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "langchain-core>=1.2.16",
+    "langchain-openai>=1.1.10",
+    "langgraph>=1.0.10",
+    "openai>=2.24.0",
+    "playwright>=1.58.0",
+    "playwright-stealth>=2.0.2",
+    "python-dotenv>=1.2.1",
+]

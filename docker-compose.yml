@@ -16,7 +16,6 @@ services:
       - /app/node_modules
     command: npm start
     restart: "no"
-
   playwright:
     build:
       context: ./playwright
@@ -29,3 +28,17 @@ services:
       - /app/node_modules
     command: npx playwright test
     restart: "no"
+
+  browser:
+    image: mcr.microsoft.com/playwright:v1.58.0-jammy
+    container_name: playwright-service
+    ports:
+      - "3000:3000"
+    # Launch with stealth args passed directly to Chrome if possible, but run-server likely manages this.
+    # Instead, let's try setting specific ENV vars that might help, though specific browser args are hard to inject here.
+    environment:
+      - PLAYWRIGHT_launchOptions_args=['--disable-blink-features=AutomationControlled', '--no-sandbox', '--disable-setuid-sandbox']
+      - PLAYWRIGHT_launchOptions_headless=true
+    command: npx -y playwright run-server --port 3000
+    ipc: host 
+    restart: always
